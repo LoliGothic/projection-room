@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createStats, type Stats } from './progress'
 import { matches, resolveEnding, statValue } from './endings'
-import { ENDINGS, ENDING_ORDER, ENDING_THRESHOLDS, fillCard, type EndingDef } from '../config/endings.data'
+import { ENDINGS, ENDING_THRESHOLDS, fillCard, type EndingDef } from '../config/endings.data'
 
 function stats(patch: Partial<Stats> = {}): Stats {
   return { ...createStats(), presented: 24, correct: 24, ...patch }
@@ -70,16 +70,6 @@ describe('エンディング定義', () => {
   it('ID が重複していない', () => {
     const ids = ENDINGS.map((e) => e.id)
     expect(new Set(ids).size).toBe(ids.length)
-  })
-
-  it('セーブコード用の並びに全エンディングが載っている', () => {
-    for (const e of ENDINGS) expect(ENDING_ORDER).toContain(e.id)
-  })
-
-  it('取りやめたエンディングも並びから抜かない', () => {
-    // 詰めると以降の並びがずれて、既存のセーブコードが別の記録として読まれる
-    expect(ENDING_ORDER).toContain('watched')
-    expect(ENDING_ORDER.indexOf('blackout')).toBe(4)
   })
 
   it('どのエンディングにも文章とヒントがある', () => {

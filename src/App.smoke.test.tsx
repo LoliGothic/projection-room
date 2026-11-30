@@ -29,7 +29,7 @@ const clipsFile: ClipsFile = {
 beforeEach(() => {
   window.localStorage.clear()
   useSettings.setState(DEFAULT_SETTINGS)
-  useRecords.setState({ records: EMPTY_RECORDS, saveFailed: false })
+  useRecords.setState({ records: EMPTY_RECORDS })
   useGame.setState({ session: null, error: null })
   vi.stubGlobal(
     'fetch',
@@ -537,18 +537,6 @@ describe('フィードが動く', () => {
     await toLaunch()
     fireEvent.click(screen.getByRole('button', { name: '記録' }))
     await waitFor(() => expect(screen.getAllByText('？？？').length).toBeGreaterThan(0))
-  })
-
-  it('セーブコードを書き出して読み込める', async () => {
-    await toLaunch()
-    fireEvent.click(screen.getByRole('button', { name: '記録' }))
-    const code = (await screen.findByText(/^PR1-/)).textContent!
-
-    fireEvent.change(screen.getByPlaceholderText('コードを貼り付け'), {
-      target: { value: code },
-    })
-    fireEvent.click(screen.getByRole('button', { name: '読み込む' }))
-    await waitFor(() => expect(screen.getByText('記録を読み込みました。')).toBeTruthy())
   })
 
   it('遊び方は起動画面に書かれていて、フィードには出さない', async () => {

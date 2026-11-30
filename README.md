@@ -180,8 +180,7 @@ Vite の `base` を `'./'` にし、実行時に `import.meta.env.BASE_URL` と�
 | `endings.data.ts` | エンディングの条件（`{stat, op, value}`）と文章 |
 | `feed.data.ts` | キャプション・投稿者名・通知の文言 |
 
-エンディングを足すなら `ENDINGS` に1件足すだけです
-（`ENDING_ORDER` にも**末尾に**追加してください。セーブコードの互換性のためです）。
+エンディングを足すなら `ENDINGS` に1件足すだけです。
 
 ## 構成
 
@@ -190,7 +189,7 @@ src/
   config/      調整用の数値と文言
   core/        UI から独立した純粋な TypeScript
                session（ステートマシン）/ clipQueue（出題）/ progress（段階とループ）
-               dread（不穏タイマー）/ endings（判定）/ records・saveCode（記録）
+               dread（不穏タイマー）/ endings（判定）/ records（記録）
   state/       Zustand ストア。core を薄く包むだけ
   audio/       Web Audio による合成音
   hooks/       送りの操作・不穏タイマー

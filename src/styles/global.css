@@ -603,7 +603,6 @@ body {
   color: #cfcfd8;
 }
 
-/* ---- セーブコード ---- */
 /* ---- コメント欄 ---- */
 .sheet-backdrop {
   position: absolute;
@@ -710,34 +709,6 @@ body {
   font-size: 0.7rem;
   color: var(--dim);
 }
-
-.save-block { display: flex; flex-direction: column; gap: 0.55rem; }
-.save-code {
-  display: block;
-  padding: 0.7rem;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: var(--surface);
-  color: var(--accent);
-  font-size: 0.86rem;
-  letter-spacing: 0.1em;
-  text-align: center;
-  user-select: all;
-  word-break: break-all;
-}
-.save-row { display: flex; gap: 0.5rem; }
-.save-input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.6rem;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.82rem;
-  font-family: inherit;
-}
-.save-input:focus { outline: 1px solid var(--accent); }
 
 /* ---- 設定 ---- */
 .setting-row {

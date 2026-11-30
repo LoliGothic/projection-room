@@ -73,22 +73,6 @@ export interface EndingDef {
   hint: string
 }
 
-/**
- * セーブコードの互換性のため、この並びは変えないこと。
- * 追加するときは必ず末尾に足す。
- *
- * 取りやめたエンディングも枠だけ残す。詰めると以降の並びがずれて、
- * すでに配ったセーブコードで過去の記録が別のものとして読まれてしまう。
- */
-export const ENDING_ORDER: readonly string[] = [
-  'closed',
-  'true',
-  'endless',
-  /* 取りやめ: 「見すぎ」。暗転と同じ行動を測っていたうえ、到達もできなかった */
-  'watched',
-  'blackout',
-]
-
 /** 調整しやすいようしきい値は名前を付けておく */
 export const ENDING_THRESHOLDS = {
   /** 「無限スクロール」になる累計ループ回数 */

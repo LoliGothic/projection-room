@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { ENDINGS, fillCard } from '../../config/endings.data'
 import { useRecords } from '../../state/recordsStore'
 
@@ -9,12 +8,6 @@ interface Props {
 /** 見たエンディングの一覧。未達成は ？？？ とヒントだけ出す。 */
 export function GalleryScreen({ onBack }: Props) {
   const records = useRecords((s) => s.records)
-  const saveFailed = useRecords((s) => s.saveFailed)
-  const exportCode = useRecords((s) => s.exportCode)
-  const importCode = useRecords((s) => s.importCode)
-
-  const [code, setCode] = useState('')
-  const [message, setMessage] = useState<string | null>(null)
 
   /*
     取りやめたエンディングを見ている記録が残っていることがある。
@@ -62,40 +55,6 @@ export function GalleryScreen({ onBack }: Props) {
           )
         })}
       </ul>
-
-      <div className="save-block">
-        <h3 className="panel-subtitle">セーブコード</h3>
-        <p className="panel-note">
-          この文字列を控えておくと、別の端末やデータを消したあとでも記録を戻せます。
-        </p>
-        <code className="save-code">{exportCode()}</code>
-        <div className="save-row">
-          <input
-            className="save-input"
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="コードを貼り付け"
-            spellCheck={false}
-            autoComplete="off"
-          />
-          <button
-            type="button"
-            className="ghost-button"
-            onClick={() => {
-              const r = importCode(code)
-              setMessage(r.ok ? '記録を読み込みました。' : (r.reason ?? '読み込めませんでした。'))
-            }}
-          >
-            読み込む
-          </button>
-        </div>
-        {message && <p className="panel-note">{message}</p>}
-        {saveFailed && (
-          <p className="panel-note">
-            この環境では記録を保存できません。セーブコードを控えてください。
-          </p>
-        )}
-      </div>
 
       <button type="button" className="primary-button" onClick={onBack}>
         戻る
